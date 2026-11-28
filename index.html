@@ -1,0 +1,199 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Campus Lost and Found Portal</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header>
+        <h1>Campus Lost and Found Portal</h1>
+        <p>Find your lost belongings easily!</p>
+    </header>
+
+    <nav>
+        <a href="/">Home</a>
+        <a href="#register">Register</a>
+        <a href="#login">Login</a>
+        <a href="#report">Report Item</a>
+        <a href="#myItems">My Items</a>
+        <a href="#items">View Items</a>
+        <a href="#" onclick="logout()">Logout</a>
+        <a href="#myClaims">My Claims</a>
+
+<a href="#adminClaims">Admin Dashboard</a>
+    </nav>
+
+    <main>
+
+        <!-- Student Registration -->
+        <section id="register">
+            <h2>Student Registration</h2>
+
+            <form id="registerForm">
+                <input type="text" id="regName"
+                    placeholder="Enter Name" required>
+
+                <input type="email" id="regEmail"
+                    placeholder="Enter Email" required>
+
+                <input type="password" id="regPassword"
+                    placeholder="Enter Password" required>
+
+                <button type="submit">Register</button>
+            </form>
+        </section>
+
+        <!-- Student Login -->
+        <section id="login">
+            <h2>Student Login</h2>
+
+            <form id="loginForm">
+                <input type="email" id="loginEmail"
+                    placeholder="Enter Email" required>
+
+                <input type="password" id="loginPassword"
+                    placeholder="Enter Password" required>
+
+                <button type="submit">Login</button>
+            </form>
+
+            <p id="authMessage"></p>
+        </section>
+
+        <!-- Dashboard -->
+        <section id="dashboard">
+            <h2>Campus Items Dashboard</h2>
+
+            <div class="dashboard-cards">
+                <div class="dashboard-card">
+                    <h3>Total Items</h3>
+                    <p id="totalItems">0</p>
+                </div>
+
+                <div class="dashboard-card">
+                    <h3>Lost Items</h3>
+                    <p id="lostItems">0</p>
+                </div>
+
+                <div class="dashboard-card">
+                    <h3>Found Items</h3>
+                    <p id="foundItems">0</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Report Item -->
+        <section id="report">
+            <h2>Report a Lost or Found Item</h2>
+
+            <form id="itemForm">
+                <input type="text" id="title"
+                    placeholder="Item Name" required>
+
+                <textarea id="description"
+                    placeholder="Description" required></textarea>
+
+                <input type="text" id="category"
+                    placeholder="Category" required>
+
+                <input type="text" id="location"
+                    placeholder="Location" required>
+
+                <select id="status" required>
+                    <option value="">Select Lost or Found</option>
+                    <option value="Lost">Lost</option>
+                    <option value="Found">Found</option>
+                </select>
+
+                <input type="email" id="contact"
+                    placeholder="Contact Email" required>
+
+                <button type="submit">Submit Item</button>
+            </form>
+
+            <p id="message"></p>
+        </section>
+
+        <!-- My Reported Items -->
+        <section id="myItems">
+            <h2>My Reported Items</h2>
+
+            <button onclick="loadMyItems()">View My Items</button>
+
+            <div id="myItemList"></div>
+        </section>
+        <!-- My Claims Section -->
+<section id="myClaims">
+    <h2>My Submitted Claims</h2>
+
+    <button onclick="loadMyClaims()">
+        View My Claims
+    </button>
+
+    <div id="myClaimList"></div>
+</section>
+
+        <!-- Recent Items -->
+        <section id="items">
+            <h2>Recent Lost and Found Items</h2>
+
+            <input
+                type="text"
+                id="searchInput"
+                placeholder="Search items by name, category or location..."
+            >
+
+            <button onclick="searchItems()">Search</button>
+            <button onclick="loadItems()">Show All</button>
+
+            <!-- Category Filter -->
+            <select id="categoryFilter">
+                <option value="">All Categories</option>
+                <option value="Accessories">Accessories</option>
+                <option value="Electronics">Electronics</option>
+                <option value="Bags">Bags</option>
+                <option value="Documents">Documents</option>
+                <option value="Stationery">Stationery</option>
+            </select>
+
+            <!-- Status Filter -->
+            <select id="statusFilter">
+                <option value="">All Items</option>
+                <option value="Lost">Lost</option>
+                <option value="Found">Found</option>
+            </select>
+
+            <!-- Date Sorting -->
+            <select id="sortFilter" onchange="searchItems()">
+                <option value="newest">Newest First</option>
+                <option value="oldest">Oldest First</option>
+            </select>
+
+            <button onclick="searchItems()">Apply Filters</button>
+
+            <div id="itemList"></div>
+        </section>
+<!-- Admin Claims Dashboard -->
+<section id="adminClaims">
+    <h2>Admin - Manage Student Claims</h2>
+
+    <button onclick="loadAllClaims()">
+        View All Claims
+    </button>
+
+    <div id="adminClaimList"></div>
+</section>
+    </main>
+
+    <footer>
+        <p>Campus Lost and Found Portal</p>
+    </footer>
+
+    <script src="script.js"></script>
+
+</body>
+</html>
